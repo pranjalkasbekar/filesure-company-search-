@@ -22,10 +22,13 @@ export function CompanyCard({ result }: CompanyCardProps) {
     STATUS_STYLES[company.status] ?? 'bg-slate-100 text-slate-700 ring-slate-200';
 
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs transition-shadow hover:shadow-md">
-      <div>
-        <div className="flex items-start justify-between gap-3">
-          <h2 className="min-w-0 text-base font-semibold leading-snug text-slate-900 break-words">
+    <article className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs transition-shadow hover:shadow-md">
+      <div className="min-w-0">
+        <div className="flex items-center justify-between gap-3">
+          <h2
+            className="min-w-0 flex-1 truncate text-base font-semibold leading-snug text-slate-900"
+            title={company.name}
+          >
             {company.name}
           </h2>
           <span
@@ -35,9 +38,9 @@ export function CompanyCard({ result }: CompanyCardProps) {
           </span>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="mt-2 flex items-center gap-2 overflow-hidden">
           <span
-            className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-xs ${
+            className={`inline-flex shrink-0 items-center rounded-md px-2 py-0.5 font-mono text-xs ${
               matchedBy === 'company_number'
                 ? 'bg-purple-50 text-purple-800 ring-1 ring-purple-200'
                 : 'bg-slate-100 text-slate-700'
@@ -47,21 +50,28 @@ export function CompanyCard({ result }: CompanyCardProps) {
           </span>
 
           {matchedBy === 'old_name' && (
-            <span className="inline-flex items-center rounded-md bg-purple-50 px-2 py-0.5 text-xs font-medium text-purple-700 ring-1 ring-purple-200">
+            <span className="inline-flex shrink-0 items-center rounded-md bg-purple-50 px-2 py-0.5 text-xs font-medium text-purple-700 ring-1 ring-purple-200">
               Matched old name
             </span>
           )}
         </div>
 
-        {company.oldName && (
-          <p className="mt-2.5 text-xs text-slate-600 break-words">
-            <span className="font-medium text-slate-500">Formerly:</span>{' '}
-            {company.oldName}
-          </p>
-        )}
+        <p
+          className="mt-2 h-4 truncate text-xs leading-4 text-slate-600"
+          title={company.oldName ?? undefined}
+        >
+          {company.oldName ? (
+            <>
+              <span className="font-medium text-slate-500">Formerly:</span>{' '}
+              {company.oldName}
+            </>
+          ) : (
+            '\u00A0'
+          )}
+        </p>
       </div>
 
-      <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-xs">
+      <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-xs">
         <div className="min-w-0">
           <dt className="text-slate-400">State</dt>
           <dd className="mt-0.5 truncate font-medium text-slate-800" title={company.state}>
