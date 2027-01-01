@@ -14,9 +14,41 @@
 
 /* Subtle plus-grid pattern with FileSure lavender (left) & warm peach-orange (right) washes */
 .filesure-hero-bg {
+  position: relative;
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 60% 90% at 0% 25%, rgba(147, 51, 234, 0.13), transparent 70%),
-    radial-gradient(ellipse 60% 90% at 100% 35%, rgba(251, 146, 60, 0.13), transparent 70%),
+    radial-gradient(ellipse 60% 90% at 0% 25%, rgba(147, 51, 234, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 90% at 100% 35%, rgba(251, 146, 60, 0.16), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%23e2e8f0' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Desktop cursor-tracked deeper orange right glow + purple-masked plus grid spotlight */
+.filesure-hero-spotlight {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filesure-hero-spotlight {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background-image:
+      radial-gradient(ellipse 55% 85% at 100% 35%, rgba(249, 115, 22, 0.16), transparent 70%),
+      radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(147, 51, 234, 0.08), transparent 70%);
+  }
+
+  .filesure-hero-plus-mask {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%239333ea' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 75%);
+    mask-image: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 75%);
+  }
+
+  .filesure-hero-bg:hover .filesure-hero-spotlight {
+    opacity: 1;
+  }
 }

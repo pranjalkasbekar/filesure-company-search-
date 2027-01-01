@@ -37,6 +37,15 @@ export default function App() {
   const [statusFilter, setStatusFilter] = useState<string>('All');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const inputRef = useRef<HTMLInputElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+
+  function handleHeroMouseMove(e: React.MouseEvent<HTMLElement>) {
+    const el = heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }
 
   const results = useMemo(
     () => searchCompanies(searchIndex, query, stateFilter, statusFilter),
@@ -86,7 +95,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Top Navbar */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
@@ -124,8 +133,15 @@ export default function App() {
       </header>
 
       {/* Hero + Search */}
-      <section className="filesure-hero-bg border-b border-slate-200 px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mx-auto max-w-4xl text-center">
+      <section
+        ref={heroRef}
+        onMouseMove={handleHeroMouseMove}
+        className="filesure-hero-bg border-b border-slate-200 px-4 py-8 sm:px-6 sm:py-12"
+      >
+        <div className="filesure-hero-spotlight" aria-hidden="true">
+          <div className="filesure-hero-plus-mask" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
             India’s company filings,{' '}
             <span className="text-purple-700">analysed.</span>
@@ -222,7 +238,7 @@ export default function App() {
       {/* Filters & Results */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {/* Filter Bar */}
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="state-filter" className="sr-only">
               Filter by state
@@ -231,7 +247,7 @@ export default function App() {
               id="state-filter"
               value={stateFilter}
               onChange={(e) => handleStateChange(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 focus:border-purple-500 focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 focus:border-purple-500 focus:ring-2 focus:ring-purple-100 focus:outline-none"
             >
               <option value="All">All states ({states.length})</option>
               {states.map((st) => (
@@ -249,10 +265,10 @@ export default function App() {
                     key={st}
                     type="button"
                     onClick={() => handleStatusChange(st)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'bg-purple-700 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'border-purple-700 bg-purple-700 text-white shadow-2xs'
+                        : 'border-slate-200/80 bg-slate-50 text-slate-700 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700'
                     }`}
                   >
                     {st === 'All' ? 'All statuses' : st}
@@ -263,7 +279,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 sm:justify-end">
-            <span>
+            <span className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 text-xs font-semibold text-purple-700">
               {results.length === 0
                 ? '0 results'
                 : `Showing ${visibleResults.length} of ${results.length}`}
@@ -272,7 +288,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="font-medium text-purple-700 hover:text-purple-800 hover:underline cursor-pointer"
+                className="font-semibold text-purple-700 hover:text-purple-800 hover:underline cursor-pointer"
               >
                 Reset
               </button>
