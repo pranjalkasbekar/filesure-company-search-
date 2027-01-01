@@ -12,11 +12,11 @@
   }
 }
 
-/* Subtle plus-grid pattern matching filesure.in hero atmosphere */
+/* Subtle plus-grid pattern with FileSure lavender (left) & warm peach-orange (right) washes */
 .filesure-hero-bg {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 65% 85% at 0% 20%, rgba(168, 85, 247, 0.09), transparent 70%),
-    radial-gradient(ellipse 65% 85% at 100% 35%, rgba(244, 114, 182, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 90% at 0% 25%, rgba(147, 51, 234, 0.13), transparent 70%),
+    radial-gradient(ellipse 60% 90% at 100% 35%, rgba(251, 146, 60, 0.13), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%23e2e8f0' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
 }

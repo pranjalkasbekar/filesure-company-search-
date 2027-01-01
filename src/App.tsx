@@ -141,7 +141,7 @@ export default function App() {
               e.preventDefault();
               inputRef.current?.blur();
             }}
-            className="mx-auto mt-6 max-w-3xl rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:p-2.5"
+            className="mx-auto mt-6 max-w-3xl rounded-2xl border border-slate-200/90 bg-white p-2 shadow-sm transition-all focus-within:border-purple-400 focus-within:ring-2 focus-within:ring-purple-100 sm:p-2.5"
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="flex min-w-0 flex-1 items-center gap-2.5 px-2.5 py-1.5">
@@ -210,7 +210,7 @@ export default function App() {
                 key={sample}
                 type="button"
                 onClick={() => handleSelectSample(sample)}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 shadow-2xs hover:border-purple-300 hover:text-purple-700 transition-colors cursor-pointer"
+                className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 shadow-2xs hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700 transition-colors cursor-pointer"
               >
                 {sample}
               </button>
